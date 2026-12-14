@@ -1,3 +1,8 @@
+## 2026-12-15 02:25 KST — yongsankim VM(mini) 생성 + ~/ai/yongsankim 작업환경 구축 (plans #242)
+
+- mini Omarchy VM `yongsankim` (`yongsankim-vm`) 생성 — SSH 2227 · noVNC 6085 · `https://yongsankim.tcgc.uk` (무Access 열림).
+- 게스트 셋업: gh(tcg-mimo) · mimo · Zed(기본폴더 `~/ai/yongsankim`) · Superwhisper(ko) · wayvnc · 화면 14px+1.6배율 · hugo 빌드 검증(KO 323/EN 328, EXIT 0).
+
 ## 2026-11-27 KST — Google Search Console 연동·SEO 키워드 등록 (archivej #40)
 
 - GSC 사이트 등록·sitemap 제출·검증 완료(tcgc.uk 계열은 도메인 검증 커버).
