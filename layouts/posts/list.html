@@ -9,7 +9,7 @@
       <header class="facwa-blog-hero">
         <p class="facwa-blog-kicker">{{ .Section }}</p>
         <h1 class="facwa-blog-title">{{ .Title }}</h1>
-        {{ with .Params.Description }}
+        {{ with .Description }}
           <p class="facwa-blog-lede">{{ . }}</p>
         {{ end }}
         <div class="facwa-blog-meta">

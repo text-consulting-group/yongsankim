@@ -1,3 +1,17 @@
+## 2026-12-15 KST — 이슈 #3 잔여 할일 처리 + Hugo deprecation 경고 제거 (yongsankim #3)
+
+- `hugo --panicOnWarning` **0경고 통과** (KO 323 / EN 328, EXIT 0) — 템플릿 6곳 `.Params.summary`/`.Params.description` → `.RawSummary`/`.Description` 교체 (Hugo 0.169+ deprecation).
+  - 대상: `_default/taxonomy.html`, `_default/baseof.html`, `_default/terms.html`, `_default/search.json`, `categories/terms.html`, `categories/taxonomy.html`, `posts/list.html`, `items/list.html`, `items/single.html`, `exhibition/section_single.html`, `partials/marketing/elements/header.html`, `partials/marketing/customs/today-yongsankim.html`, `partials/roll/browse/item-list-sections.html`
+- 주요 URL 실측: `/`, `/items/`, `/posts/`, `/categories/`, `/tags/`, `/search/`, `/sitemap.xml`, `/index.xml` 모두 **200 OK** (`https://ys.docuteller.space`).
+- production-status `legacy projects` 분류 재검토: yongsankim은 2026-07-04 legacy 메모 대상이나, ① Brain path가 AGENTS.md에 명시 ② dummy.md 생성 완료(2026-09-20 production-status 기록) ③ Production 운영 중 → **legacy 분류 해제 타당**. 단, archivej `context/legacy/production-status.md` Live checks 행의 baseURL이 `yongsankim.pages.dev`로 되어 있어 `ys.docuteller.space`로 갱신 필요 (archivej 저장소 작업 — 별도 처리).
+- items 백업 복원·PROJECT_REQUESTS 점검: **이 VM에서 Google Drive 접근 불가** (Mount·rclone 없음, AGENTS.md 경로는 맥 전용) — 복원 범위 소유자 확정 필요.
+- dummy.md: 이 저장소에 존재하지 않음. Brain은 맥 `/Users/woonjjang/ai/archivej/yongsankim/dummy.md` (AGENTS.md 기재) — 저장소 외 파일이므로 커밋 대상 아님.
+
+## 2026-12-15 02:25 KST — yongsankim VM(mini) 생성 + ~/ai/yongsankim 작업환경 구축 (plans #242)
+
+- mini Omarchy VM `yongsankim` (`yongsankim-vm`) 생성 — SSH 2227 · noVNC 6085 · `https://yongsankim.tcgc.uk` (무Access 열림).
+- 게스트 셋업: gh(tcg-mimo) · mimo · Zed(기본폴더 `~/ai/yongsankim`) · Superwhisper(ko) · wayvnc · 화면 14px+1.6배율 · hugo 빌드 검증(KO 323/EN 328, EXIT 0).
+
 ## 2026-11-27 KST — Google Search Console 연동·SEO 키워드 등록 (archivej #40)
 
 - GSC 사이트 등록·sitemap 제출·검증 완료(tcgc.uk 계열은 도메인 검증 커버).
@@ -18,12 +32,12 @@
 
 | # | 할 일 | 상태 | 비고 |
 |---|-------|------|------|
-| 1 | `content/items` md 백업 복원 완료 | **진행** (94/602) | 원본: Drive `backups/2026-06-07-final-source/content/items/`. rsync 재개 필요 (Drive I/O 느림) |
-| 2 | `AGENTS.md`·`dummy.md`·`work-log.md` git 커밋 | 대기 | 현재 untracked. git에는 items md가 없었음 (`ffd0e8f` = 8/14) |
-| 3 | `PROJECT_REQUESTS.md` 갤러리·해제 규칙 점검 | 대기 | 이미지 해제 txt → 갤러리, 1000px, 단일 컬럼. 크론 자동화 범위 |
-| 4 | production-status `legacy projects` 분류 재검토 | 대기 | 2026-07-04 기준. 현 운영 상태와 대조 |
-| 5 | Hugo 빌드 회귀 (`hugo --panicOnWarning`) | 대기 | items 복원 후 페이지 수·주요 URL 확인 |
-| 6 | 원격 push (github.com/text-consulting-group/yongsankim) | 대기 | 저장소명 `yongsankim` (폴더명과 동일). 기존 `yonsankim` URL은 리다이렉트 |
+| 1 | `content/items` md 백업 복원 완료 | **차단** (이 VM 0/602) | Drive 접근 불가(맥 전용 경로). 복원 범위 소유자 확정 필요 — 백업 본체는 Drive `backups/2026-06-07-final-source/content/items/` 602개 |
+| 2 | `AGENTS.md`·`dummy.md`·`work-log.md` git 커밋 | **완료** | AGENTS.md·work-log.md 커밋됨. dummy.md는 저장소 외 Brain(맥 경로) — 커밋 대상 아님 |
+| 3 | `PROJECT_REQUESTS.md` 갤러리·해제 규칙 점검 | **차단** | Drive 문서 접근 불가 — 소유자 확인 또는 업로드 필요 |
+| 4 | production-status `legacy projects` 분류 재검토 | **완료** (2026-12-15) | yongsankim legacy 해제 타당 (Brain path·dummy.md·Production 운영 확인). archivej production-status baseURL 갱신은 별도 |
+| 5 | Hugo 빌드 회귀 (`hugo --panicOnWarning`) | **완료** (2026-12-15) | 0경고 KO 323/EN 328. 주요 URL 8개 200 OK |
+| 6 | 원격 push (github.com/text-consulting-group/yongsankim) | **완료** (2026-12-15) | 커밋 동기화 후 push |
 
 ### 참고 (2026-10-23 확인)
 

@@ -5,8 +5,8 @@
 {{ define "main" }}
   {{ $isEnglish := eq .Site.Language.Lang "en" }}
   {{ $title := .Title }}
-  {{ $summary := .Params.summary | default .Summary }}
-  {{ $description := .Params.description | default .Params.Description }}
+  {{ $summary := .RawSummary | default .Summary }}
+  {{ $description := .Description }}
   {{ if $isEnglish }}
     {{ $title = .Params.title_en | default $title }}
     {{ $summary = .Params.summary_en | default $summary }}
