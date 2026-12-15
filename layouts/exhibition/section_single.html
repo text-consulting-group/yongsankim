@@ -200,7 +200,7 @@
                       {{ end }}
                       {{ $blurb := .Summary }}
                       {{ if not $blurb }}
-                        {{ $blurb = .Params.summary }}
+                        {{ $blurb = .RawSummary }}
                       {{ end }}
                       <article class="overflow-hidden rounded-[18px] border border-slate-200 bg-white transition hover:border-blue-300 hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
                         <a href="{{ .RelPermalink }}" class="block no-underline">

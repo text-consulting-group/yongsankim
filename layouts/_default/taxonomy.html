@@ -11,7 +11,7 @@
   {{ $featuredThumbnail := "" }}
   {{ if $featured }}
     {{ $featuredTitle = $featured.Title }}
-    {{ $featuredDescription = $featured.Params.description | default $featured.Params.summary }}
+    {{ $featuredDescription = $featured.Description | default $featured.RawSummary }}
     {{ $components := $featured.Params.components | default $featured.Params.Components }}
     {{ $thumbnail := $featured.Params.thumbnail | default $featured.Params.Thumbnail }}
     {{ $media := $featured.Params.media | default $featured.Params.Media }}
@@ -90,7 +90,7 @@
             </div>
             <div class="md:flex-grow ml-6">
               <h2 class="text-2xl text-blue-600 dark:text-blue-500 mb-2">{{ .Title }}</h2>
-              <p class="leading-relaxed ext-gray-800 dark:text-gray-300">{{ .Params.description }}</p>
+              <p class="leading-relaxed ext-gray-800 dark:text-gray-300">{{ .Description }}</p>
               <p class="leading-relaxed text-gray-800 dark:text-gray-500">{{ .Params.media_type }} | {{ .Params.time_courts }} | {{ .Params.local_identifier }}</p>
               <a href="{{ .Permalink }}" class="text-blue-500 inline-flex items-center mt-4">아이템 보기
                 <svg class="w-4 h-4 ml-2" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">

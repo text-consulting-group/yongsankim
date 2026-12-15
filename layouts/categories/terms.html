@@ -7,7 +7,7 @@
       <header class="facwa-blog-hero">
         <p class="facwa-blog-kicker">{{ .Type }}</p>
         <h1 class="facwa-blog-title">{{ .Title }}</h1>
-        {{ with .Params.Description }}
+        {{ with .Description }}
           <p class="facwa-blog-lede">{{ . }}</p>
         {{ end }}
       </header>
@@ -21,8 +21,8 @@
                 <h2 class="facwa-taxonomy-card__title">{{ .Title }}</h2>
                 <span class="facwa-taxonomy-card__count">{{ printf "%d" $value.Count }}개</span>
               </div>
-              {{ if .Params.Description }}
-                <p class="facwa-taxonomy-card__desc">{{ .Params.Description }}</p>
+              {{ if .Description }}
+                <p class="facwa-taxonomy-card__desc">{{ .Description }}</p>
               {{ else }}
                 <p class="facwa-taxonomy-card__desc">이 분류에는 {{ printf "%d" $value.Count }}개의 아이템이 포함되어 있습니다.</p>
               {{ end }}

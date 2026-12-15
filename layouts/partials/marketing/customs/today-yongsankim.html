@@ -1,7 +1,7 @@
 {{ $cards := slice }}
 {{ range where site.RegularPages "Section" "items" }}
   {{ $thumbnail := "" }}
-  {{ $summary := .Params.summary | default .Params.description | default "" }}
+  {{ $summary := .RawSummary | default .Description | default "" }}
   {{ $summary = replace $summary "\n" " " }}
   {{ $summary = replaceRE "\\s+" " " $summary }}
   {{ $summary = strings.TrimSpace $summary }}
