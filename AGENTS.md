@@ -47,3 +47,12 @@
 - **상위로 보낼 예시**: Omarchy·VM 입력/키보드, Hugo·Cloudflare 공통, data-sync·multilingual·city-style 파이프라인, 도시형 전파, 검증 게이트 정책. (사례: Omarchy 한글 입력 오류 → [archivej #72](https://github.com/text-consulting-group/archivej/issues/72))
 - **판단 기준**: 같은 결함·개선이 본 저장소 밖(다른 도시형·주제형·VM)에도 재발하거나 **공통 자동화/문서**를 건드리면 archivej, 본 프로젝트 자료·사이트에 한정되면 해당 저장소.
 - 등록 시 재현 절차·확인 사실·영향·완료 조건을 남긴다. 어느 쪽이든 work-log에 이슈 URL을 기록한다.
+
+
+## Hugo 빌드·배포 규칙 (2026-12-16)
+
+- **수정은 Markdown 소스**(`content/`, `layouts/`, `config/`, `static/` 원본 등)에서만 한다.
+- **반드시 Hugo 빌드로 생성**한다: `hugo --minify` (또는 프로젝트 지정 빌드 명령) → `public/` 산출.
+- **`public/` 폴더를 직접 수정·배포하지 마세요** — 빌드 산출물이므로 즉시 덮어쓰이며, git·Pages 배포와도 어긋난다.
+- 검증: 소스 수정 → `hugo --minify` EXIT 0 → (필요 시) commit·push → Pages 자동 배포 확인.
+- 예외 없음: 긴급 수정도 `public/` 우회 금지. 템플릿/콘텐츠 수정 후 재빌드가 정본.
