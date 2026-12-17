@@ -1,3 +1,14 @@
+## 2026-12-18 KST — 이슈 #3 재검증 + 잔여 2건 소유자 보류 결정 (yongsankim #3)
+
+- 완료 4건 재검증 유지:
+  - Hugo 빌드 `--panicOnWarning` **0경고** (KO 323 / EN 328, EXIT 0, hugo v0.172.3)
+  - 주요 URL 8개 전부 **200 OK** (`https://ys.docuteller.space`)
+  - 문서 커밋·push: local = origin/main = `2326052`
+  - production-status legacy 해제: archivej `ede74b5` 반영 확인
+- 잔여 2건 **소유자 결정으로 보류** (2026-12-18):
+  - items md 백업 복원(0/602): **추후 처리** — 이 VM에 rclone 설치만 되어 있고 원격 설정·Drive 접근 없음. 백업 본체는 Drive `backups/2026-06-07-final-source/content/items/`
+  - PROJECT_REQUESTS 갤러리·해제 규칙 점검: **보류** — Drive 문서 접근 불가
+
 ## 2026-12-15 KST — 이슈 #3 잔여 할일 처리 + Hugo deprecation 경고 제거 (yongsankim #3)
 
 - `hugo --panicOnWarning` **0경고 통과** (KO 323 / EN 328, EXIT 0) — 템플릿 6곳 `.Params.summary`/`.Params.description` → `.RawSummary`/`.Description` 교체 (Hugo 0.169+ deprecation).
@@ -32,9 +43,9 @@
 
 | # | 할 일 | 상태 | 비고 |
 |---|-------|------|------|
-| 1 | `content/items` md 백업 복원 완료 | **차단** (이 VM 0/602) | Drive 접근 불가(맥 전용 경로). 복원 범위 소유자 확정 필요 — 백업 본체는 Drive `backups/2026-06-07-final-source/content/items/` 602개 |
+| 1 | `content/items` md 백업 복원 완료 | **보류** (소유자 결정 2026-12-18 — 추후 처리) | 이 VM 0/602, Drive 접근 불가(rclone 원격 설정 없음). 백업 본체는 Drive `backups/2026-06-07-final-source/content/items/` 602개 |
 | 2 | `AGENTS.md`·`dummy.md`·`work-log.md` git 커밋 | **완료** | AGENTS.md·work-log.md 커밋됨. dummy.md는 저장소 외 Brain(맥 경로) — 커밋 대상 아님 |
-| 3 | `PROJECT_REQUESTS.md` 갤러리·해제 규칙 점검 | **차단** | Drive 문서 접근 불가 — 소유자 확인 또는 업로드 필요 |
+| 3 | `PROJECT_REQUESTS.md` 갤러리·해제 규칙 점검 | **보류** (소유자 결정 2026-12-18) | Drive 문서 접근 불가 — 업로드 또는 맥에서 확인 후 재개 |
 | 4 | production-status `legacy projects` 분류 재검토 | **완료** (2026-12-15) | yongsankim legacy 해제 타당 (Brain path·dummy.md·Production 운영 확인). archivej production-status baseURL 갱신은 별도 |
 | 5 | Hugo 빌드 회귀 (`hugo --panicOnWarning`) | **완료** (2026-12-15) | 0경고 KO 323/EN 328. 주요 URL 8개 200 OK |
 | 6 | 원격 push (github.com/text-consulting-group/yongsankim) | **완료** (2026-12-15) | 커밋 동기화 후 push |
