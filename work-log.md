@@ -1,3 +1,9 @@
+## 2026-12-18 02:15 KST — yongsankim VM 백업 마운트 연결 (yongsankim #4)
+
+- `archivej-backups:yongsankim` -> `~/백업` rclone 마운트 구성 (playbook §4-5). homi(#37)과 동일: remote 이식 + `mount-backup.sh` + systemd `backup-mount.service`(**Type=simple**) + hypr autostart 이중.
+- 검증: `~/백업/DESIGN.md` 노출 · `active` · fuse.rclone 마운트 확인. 자동백업 스케줄 미설치(마운트만). vm-management.md·playbook §11 표 갱신.
+
+
 ## 2026-12-18 KST — 이슈 #3 재검증 + 잔여 2건 소유자 보류 결정 (yongsankim #3)
 
 - 완료 4건 재검증 유지:
